@@ -1,8 +1,7 @@
 name: artx-x
 on:
-  pull_request:
-    branches:
-      - 'dev'
+  repository_dispatch:
+    types: [artxrun]
 permissions:
   contents: write
 jobs:
@@ -35,13 +34,11 @@ jobs:
           S_AZURE_CLIENT_ID: "${{ secrets.AZURE_CLIENT_ID }}"
           S_AZURE_CLIENT_SECRET: "${{ secrets.AZURE_CLIENT_SECRET }}"
           S_AZURE_ENDPOINT: "${{ secrets.AZURE_ENDPOINT }}"
-          S_AZURE_OPENAI_KEY: "${{ secrets.AZURE_OPENAI_KEY }}"
           S_AZURE_TENANT_ID: "${{ secrets.AZURE_TENANT_ID }}"
           S_BEDROCK_API_KEY: "${{ secrets.BEDROCK_API_KEY }}"
           S_BEDROCK_GUARDRAIL_IDENTIFIER: "${{ secrets.BEDROCK_GUARDRAIL_IDENTIFIER }}"
           S_BIFROST_ENCRYPTION_KEY: "${{ secrets.BIFROST_ENCRYPTION_KEY }}"
           S_CEREBRAS_API_KEY: "${{ secrets.CEREBRAS_API_KEY }}"
-          S_CLAUDE_API_KEY: "${{ secrets.CLAUDE_API_KEY }}"
           S_CODECOV_TOKEN: "${{ secrets.CODECOV_TOKEN }}"
           S_COHERE_API_KEY: "${{ secrets.COHERE_API_KEY }}"
           S_DATABRICKS_TOKEN: "${{ secrets.DATABRICKS_TOKEN }}"
@@ -59,10 +56,8 @@ jobs:
           S_GITHUB_COPILOT_PRIVATE_KEY: "${{ secrets.GITHUB_COPILOT_PRIVATE_KEY }}"
           S_GITHUB_COPILOT_REPOSITORY_ID: "${{ secrets.GITHUB_COPILOT_REPOSITORY_ID }}"
           S_GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
-          S_GOOGLE_API_KEY: "${{ secrets.GOOGLE_API_KEY }}"
           S_GOOGLE_LOCATION: "${{ secrets.GOOGLE_LOCATION }}"
           S_GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}"
-          S_HUGGINGFACE_API_KEY: "${{ secrets.HUGGINGFACE_API_KEY }}"
           S_HUGGING_FACE_API_KEY: "${{ secrets.HUGGING_FACE_API_KEY }}"
           S_MAXIM_API_KEY: "${{ secrets.MAXIM_API_KEY }}"
           S_MAXIM_LOG_REPO_ID: "${{ secrets.MAXIM_LOG_REPO_ID }}"
@@ -79,7 +74,6 @@ jobs:
           S_R2_ENDPOINT: "${{ secrets.R2_ENDPOINT }}"
           S_R2_SECRET_ACCESS_KEY: "${{ secrets.R2_SECRET_ACCESS_KEY }}"
           S_REPLICATE_API_KEY: "${{ secrets.REPLICATE_API_KEY }}"
-          S_REPLICATE_API_TOKEN: "${{ secrets.REPLICATE_API_TOKEN }}"
           S_REPLICATE_OWNER: "${{ secrets.REPLICATE_OWNER }}"
           S_RUNPOD_API_KEY: "${{ secrets.RUNPOD_API_KEY }}"
           S_RUNPOD_NETWORK_VOLUME_ID: "${{ secrets.RUNPOD_NETWORK_VOLUME_ID }}"
@@ -90,7 +84,6 @@ jobs:
           S_SCORECARD_TOKEN: "${{ secrets.SCORECARD_TOKEN }}"
           S_SGL_API_KEY: "${{ secrets.SGL_API_KEY }}"
           S_SNYK_TOKEN: "${{ secrets.SNYK_TOKEN }}"
-          S_TOGETHER_API_KEY: "${{ secrets.TOGETHER_API_KEY }}"
           S_VERTEX_CREDENTIALS: "${{ secrets.VERTEX_CREDENTIALS }}"
           S_VERTEX_GCS_BUCKET: "${{ secrets.VERTEX_GCS_BUCKET }}"
           S_VERTEX_GCS_PREFIX: "${{ secrets.VERTEX_GCS_PREFIX }}"
